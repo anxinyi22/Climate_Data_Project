@@ -88,7 +88,7 @@ This comparison helped me see why the answer is not as simple as "all winters ar
 <img src="images/winter_snowfall_trends_by_city.png" alt="Winter snowfall trends by city" width="100%">
 </p>
 
-Figure 3 shows downward snowfall trends at all four stations. The estimated changes are about -1.0 inches per decade in Madison, -2.1 inches per decade in Eau Claire, -0.8 inches per decade in Green Bay, and -0.7 inches per decade in Minneapolis. These patterns fit the idea that warmer winters can reduce snowfall, but snowfall is not controlled by temperature alone. It also depends on storm tracks and available moisture.
+Figure 3 summarizes the estimated snowfall trend for each city, using only station-winters with enough valid snowfall observations. I used this layout because Eau Claire and Minneapolis have missing snowfall years, and a regular time-series plot leaves large gaps that are hard to read. The estimated changes are about -1.0 inches per decade in Madison, -2.1 inches per decade in Eau Claire, -0.8 inches per decade in Green Bay, and -0.7 inches per decade in Minneapolis. The negative direction fits the idea that warmer winters can reduce snowfall, but snowfall is not controlled by temperature alone. It also depends on storm tracks and available moisture.
 
 The snowfall result is probably the most economically interesting part of the project, even though it is also the least clean statistically. Less reliable snowfall can affect ski areas, snowmobile trails, winter tourism, municipal snow removal budgets, and businesses that depend on winter recreation. At the same time, less snow can lower plowing costs in some years. I would treat this figure as suggestive rather than final because Eau Claire and Minneapolis have several missing snowfall winters. Still, the direction of the trend matches the broader concern that winter activities tied to snow may become harder to plan around.
 
@@ -137,6 +137,8 @@ For environmental economics, this project is a reminder that climate change show
 ### Limitations and Future Work
 
 This project uses only four stations, so it should not be treated as a full regional climate assessment. Local station effects may influence the results, including airport siting, instrument changes, land use around the station, and missing observations. The 30-year period is useful for a class project, but it is still sensitive to unusually warm or cold winters near the start or end of the sample.
+
+The snowfall data needed the most judgment. I used an 85 percent daily completeness rule for each station-winter and dropped snowfall totals that did not meet that rule. This was better than filling missing snowfall values with zero, because a missing observation is not the same as no snow. It also means the snowfall figure is less complete than the temperature figures, especially for Eau Claire and Minneapolis.
 
 Future work could include more stations across Wisconsin, Minnesota, Iowa, Illinois, and Michigan. It would also be useful to compare this 30-year window with a longer historical period, since some of these stations have temperature records going back much farther. For snow, future work could add snow depth or days with snow on the ground, which may better capture how winter feels to people than snowfall totals alone.
 

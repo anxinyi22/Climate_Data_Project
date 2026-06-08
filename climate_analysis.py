@@ -249,23 +249,56 @@ def save_first_recent_comparison(summary):
 
 
 def save_snowfall_trends(summary):
-    fig, axes = plt.subplots(2, 2, figsize=(12, 7.2), sharex=True, constrained_layout=True)
-    axes = axes.ravel()
+    rows = []
+    for city in CITY_ORDER:
+        city_data = summary[(summary["city"] == city) & summary["snowfall_in"].notna()]
+        slope, _ = trend_line(city_data["winter"], city_data["snowfall_in"])
+        rows.append(
+            {
+                "city": city,
+                "trend": slope * 10,
+                "valid_winters": city_data["winter"].nunique(),
+                "mean_snowfall": city_data["snowfall_in"].mean(),
+            }
+        )
 
-    for ax, city in zip(axes, CITY_ORDER):
-        city_data = summary[summary["city"] == city]
-        ax.plot(city_data["winter"], city_data["snowfall_in"], marker="o", linewidth=1.4, color=COLORS[city])
-        if city_data["snowfall_in"].notna().sum() >= 10:
-            slope, fitted = trend_line(city_data["winter"], city_data["snowfall_in"])
-            ax.plot(city_data["winter"], fitted, linestyle="--", linewidth=1.3, color="#333333")
-        ax.set_title(city)
-        ax.grid(alpha=0.25)
-        ax.set_ylabel("Snowfall (in.)")
+    snow_trends = pd.DataFrame(rows)
+    y_pos = np.arange(len(snow_trends))
+    colors = [COLORS[city] for city in snow_trends["city"]]
 
-    for ax in axes[-2:]:
-        ax.set_xlabel("Winter season ending year")
-    fig.suptitle("Winter Snowfall Trends by City", fontsize=15)
-    fig.savefig(IMAGE_DIR / "winter_snowfall_trends_by_city.png", dpi=300, bbox_inches="tight", pad_inches=0.35)
+    fig, ax = plt.subplots(figsize=(9.2, 4.8))
+    ax.barh(y_pos, snow_trends["trend"], color=colors, alpha=0.85, height=0.58)
+    ax.axvline(0, color="#222222", linewidth=1)
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(snow_trends["city"])
+    ax.invert_yaxis()
+    ax.set_title("Estimated Winter Snowfall Trend by City")
+    ax.set_xlabel("Snowfall trend (inches per decade)")
+    ax.grid(axis="x", alpha=0.25)
+
+    min_x = snow_trends["trend"].min()
+    ax.set_xlim(min_x - 0.7, 0.9)
+    for i, row in snow_trends.iterrows():
+        ax.text(row["trend"] - 0.08, i, f"{row['trend']:.1f}", ha="right", va="center", fontsize=10)
+        ax.text(
+            0.08,
+            i,
+            f"n={int(row['valid_winters'])}; mean={row['mean_snowfall']:.1f} in.",
+            ha="left",
+            va="center",
+            fontsize=9,
+            color="#333333",
+        )
+
+    fig.text(
+        0.01,
+        0.01,
+        "Snowfall totals use station-winters with at least 85% valid daily SNOW observations.",
+        fontsize=9,
+        color="#444444",
+    )
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(IMAGE_DIR / "winter_snowfall_trends_by_city.png", dpi=300, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
