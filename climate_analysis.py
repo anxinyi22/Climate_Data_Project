@@ -249,7 +249,7 @@ def save_first_recent_comparison(summary):
 
 
 def save_snowfall_trends(summary):
-    fig, axes = plt.subplots(2, 2, figsize=(10, 5.4), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7.2), sharex=True, constrained_layout=True)
     axes = axes.ravel()
 
     for ax, city in zip(axes, CITY_ORDER):
@@ -264,9 +264,8 @@ def save_snowfall_trends(summary):
 
     for ax in axes[-2:]:
         ax.set_xlabel("Winter season ending year")
-    fig.suptitle("Winter Snowfall Trends by City", y=0.98)
-    fig.tight_layout()
-    fig.savefig(IMAGE_DIR / "winter_snowfall_trends_by_city.png", dpi=300)
+    fig.suptitle("Winter Snowfall Trends by City", fontsize=15)
+    fig.savefig(IMAGE_DIR / "winter_snowfall_trends_by_city.png", dpi=300, bbox_inches="tight", pad_inches=0.35)
     plt.close(fig)
 
 

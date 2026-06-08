@@ -1,10 +1,10 @@
-# Are Winters Becoming Warmer Across Wisconsin and Nearby Midwest Cities?
+# Are Wisconsin and Nearby Midwest Winters Warmer Than 30 Years Ago?
 
 GitHub repository: <https://github.com/anxinyi22/Climate_Data_Project>
 
 ## Project Description
 
-This project examines whether winter temperatures have become warmer across four Wisconsin and nearby Midwest weather stations over the last 30 winter seasons. The analysis uses daily maximum and minimum temperatures to calculate daily mean winter temperature for Madison, Eau Claire, Green Bay, and Minneapolis from winter 1996-1997 through winter 2025-2026.
+This project examines whether winter temperatures are warmer now than they were about 30 years ago across four Wisconsin and nearby Midwest weather stations. The analysis uses daily maximum and minimum temperatures to calculate daily mean winter temperature for Madison, Eau Claire, Green Bay, and Minneapolis from winter 1996-1997 through winter 2025-2026.
 
 Winter is defined as December, January, and February. A winter is labeled by the year in which January and February occur, so winter 1996-1997 is labeled `1997`.
 
